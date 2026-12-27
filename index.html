@@ -52,6 +52,7 @@
         <h3>สิทธิ์ การเก็บ และการลบข้อมูล</h3>
         <p>แอปจะขอสิทธิ์เฉพาะเมื่อคุณเลือกรูป บันทึกภาพแชร์ หรือเปิดการแจ้งเตือนเท่านั้น และไม่อ่านรายชื่อผู้ติดต่อ ตำแหน่งที่ตั้งแบบละเอียด ไมโครโฟน หรือกล้องสำหรับการทำงานปกติ ข้อมูลในเครื่องจะอยู่บนอุปกรณ์จนกว่าคุณจะล้างข้อมูลหรือลบแอป คุณสามารถลบโพสต์ ความคิดเห็น หรือบัญชีได้จากแอป ตอนวิทยุที่ดาวน์โหลดไว้จะอยู่ในอุปกรณ์จนกว่าคุณจะลบในการตั้งค่า การลบบัญชีไม่ยกเลิกการสมัครสมาชิกที่ซื้อผ่านร้านแอปโดยอัตโนมัติ</p>
         <p>เพื่อแก้ไขข้อผิดพลาด แอปส่งเฉพาะประเภทข้อผิดพลาด ตำแหน่งในโค้ด แพลตฟอร์ม และเวอร์ชันแอปหรืออัปเดตไปยัง Supabase โดยไม่ส่งข้อความของข้อผิดพลาด เนื้อหาที่คุณพิมพ์ รหัสผ่าน หรือโทเคน บันทึกเชื่อมโยงกับบัญชีปัจจุบันเพื่อจำกัดจำนวนการส่ง ผู้ดูแลดูบันทึกได้โดยไม่เห็นรหัสบัญชี และลบบันทึกหลัง 30 วัน หลังลบบัญชี ระบบจะล้างรูปที่อัปโหลดผ่านคิวเบื้องหลังและลองใหม่หากล้มเหลว</p>
+      <p>เมื่อคุณเลือกแชร์ไปยัง Facebook หรือ Messenger แอปจะอัปโหลดภาพโปสเตอร์ที่คุณเลือกไปยัง Supabase และสร้างลิงก์ตัวอย่างสาธารณะ ผู้ที่มีลิงก์สามารถดูภาพได้ หน้าแชร์ให้บริการผ่าน Cloudflare หากเนื้อหาถูกซ่อน ลบ หรือปิดการแชร์ ระบบจะหยุดแสดงตัวอย่างในการเรียกครั้งถัดไป บริการภายนอกอาจเก็บสำเนาที่แชร์ไปแล้วตามนโยบายของบริการนั้น</p>
       </section>
 
       <section id="english" lang="en">
@@ -62,6 +63,7 @@
         <p>YIYU uses Supabase for authentication, cloud synchronisation, and storage of content, images, and audio. Subscriptions are managed with RevenueCat and payments are processed by Apple (App Store) and Google (Google Play); we do not receive your card details. We do not sell personal information. We request photo-library access only when you choose or save an image, and notification permission only when you enable notifications. We do not request contacts, precise location, microphone, or camera access for normal features.</p>
         <p>Local data remains on your device until cleared or removed. Cloud account data is retained while your account is active. You can delete your posts, comments, and account in the app, subject to technical backup and legal retention requirements. Downloaded radio episodes stay on your device until you remove them in Settings, and deleting your account does not automatically cancel a store subscription.</p>
         <p>To diagnose app errors, YIYU sends the error category, code positions, platform, and app or update version to Supabase. Reports exclude error message text, your written content, passwords, and tokens. Reports are linked to the current account for rate limiting. The administrator view excludes account identifiers, and reports are deleted after 30 days. After account deletion, uploaded images are cleaned through a background queue that retries failures.</p>
+      <p>When you choose Facebook or Messenger sharing, YIYU uploads the selected poster image to Supabase and creates a public preview link. Anyone with that link can view the image. The share page is served through Cloudflare. Further preview requests stop when the content is hidden, deleted, or sharing is disabled. External services may retain copies already shared under their own policies.</p>
       </section>
 
       <section id="chinese" lang="zh-CN">
@@ -71,6 +73,7 @@
         <p>你播放的电台音频来自我们的存储服务，离线收听的电台保存在你的设备上；应用不录音、不访问麦克风。我们还处理你的会员状态，用于判断开放哪些功能。</p>
         <p>YIYU 使用 Supabase 提供认证、云端同步及内容、图片与音频存储；会员订阅通过 RevenueCat 管理，付款由 Apple（App Store）和 Google（Google Play）处理，我们不接收你的银行卡信息，也不会出售个人信息。仅在你选择或保存图片、开启通知时请求相应权限；正常功能不请求通讯录、精确位置、麦克风或相机权限。你可在应用内删除帖子、留言和账号；离线下载的电台音频可在设置中删除，删除账号不会自动取消应用商店的订阅。</p>
         <p>为排查应用故障，YIYU 向 Supabase 发送故障类别、代码位置、平台和应用或更新版本。记录不含错误正文、用户输入内容、密码或令牌。记录关联当前账号用于限流，管理员视图不显示账号标识，记录在 30 天后清理。账号删除后，已上传图片通过后台队列清理，失败时自动重试。</p>
+      <p>选择 Facebook 或 Messenger 分享时，YIYU 会将您选定的海报图片上传至 Supabase，并生成公开预览链接。持有链接的人可以查看图片，分享网页通过 Cloudflare 提供。内容隐藏、删除或关闭分享后，后续请求停止显示预览；外部平台已保存的分享副本按其自身政策处理。</p>
       </section>
 
       <footer>© 2026 YIYU. This policy may be updated when the app changes.</footer>
