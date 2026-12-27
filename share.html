@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="อ่านภาษาจีนพร้อมคำแปลไทยใน YIYU เปิดเนื้อหาที่เพื่อนแชร์ หรือดาวน์โหลดแอปจาก Google Play">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YIYU · เรียนรู้ภาษาจีนผ่านการอ่าน">
+  <meta property="og:description" content="เปิดเนื้อหาที่เพื่อนแชร์ใน YIYU พร้อมพินอินและคำแปลภาษาไทย ดาวน์โหลดได้ทาง Google Play">
+  <meta property="og:image" content="https://yinghuaacademy.github.io/yiyu-legal/yiyu-icon.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:locale" content="th_TH">
+  <meta name="twitter:card" content="summary">
+  <title>อ่านต่อใน YIYU</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #272a28; background: #f8f6f0; font-family: system-ui, sans-serif; line-height: 1.65; }
+    main { max-width: 470px; margin: 12vh auto 40px; padding: 28px; }
+    .brand { color: #53664d; font-size: 18px; font-weight: 650; letter-spacing: .12em; }
+    h1 { font-size: clamp(28px, 7vw, 38px); line-height: 1.4; font-weight: 600; margin: 34px 0 14px; }
+    p { color: #656960; }
+    .action { display: block; text-align: center; padding: 14px 18px; border-radius: 14px; margin-top: 14px; text-decoration: none; font-weight: 600; }
+    .primary { background: #52684c; color: white; }
+    .secondary { border: 1px solid #c9cfc3; color: #364531; }
+    button, select { font: inherit; color: inherit; }
+    select { border: 0; background: transparent; float: right; }
+    button { background: none; border: none; text-decoration: underline; padding: 12px 0; cursor: pointer; }
+    #help { font-size: 14px; margin-top: 24px; }
+    #status { min-height: 24px; font-size: 14px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <select id="language" aria-label="Language"><option value="th">ไทย</option><option value="zh">中文</option><option value="en">English</option></select>
+  <div class="brand">YIYU</div>
+  <h1 id="title">อ่านต่อใน YIYU</h1>
+  <p id="body">เปิดเนื้อหาที่เพื่อนแชร์ในแอป YIYU หรือดาวน์โหลดแอปจาก Google Play</p>
+  <a id="open" class="action primary" hidden>เปิดใน YIYU</a>
+  <a id="download" class="action secondary" href="https://play.google.com/store/apps/details?id=com.yangyu.yiyu">ดาวน์โหลดสำหรับ Android</a>
+  <p id="help">หากเปิดจาก Facebook หรือ Instagram แล้วเปิดแอปไม่ได้ ให้เลือกเปิดลิงก์ในเบราว์เซอร์ หรือคัดลอกลิงก์ไปเปิดใน Chrome หรือ Safari</p>
+  <button id="copy" type="button">คัดลอกลิงก์</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <noscript><p>JavaScript is needed to open this content in YIYU. You can still download YIYU using Google Play above.</p></noscript>
+</main>
+<script>
+  const copy = {
+    th: { title: 'อ่านต่อใน YIYU', body: 'เปิดเนื้อหาที่เพื่อนแชร์ในแอป YIYU หรือดาวน์โหลดแอปจาก Google Play', open: 'เปิดใน YIYU', download: 'ดาวน์โหลดสำหรับ Android', help: 'หากเปิดจาก Facebook หรือ Instagram แล้วเปิดแอปไม่ได้ ให้เลือกเปิดลิงก์ในเบราว์เซอร์ หรือคัดลอกลิงก์ไปเปิดใน Chrome หรือ Safari', copy: 'คัดลอกลิงก์', copied: 'คัดลอกลิงก์แล้ว', failed: 'โปรดคัดลอกลิงก์จากแถบที่อยู่ของเบราว์เซอร์', invalid: 'ไม่พบลิงก์เนื้อหา คุณยังดาวน์โหลด YIYU ได้', opened: 'หากยังไม่ได้ติดตั้งแอป ให้ดาวน์โหลดจาก Google Play ด้านล่าง' },
+    zh: { title: '在 YIYU 中继续阅读', body: '打开朋友分享的内容，或通过 Google Play 下载 YIYU。', open: '在 YIYU 中打开', download: '下载 Android 应用', help: '如果 Facebook 或 Instagram 内无法打开应用，请从菜单选择在浏览器中打开，或复制链接到 Chrome、Safari。', copy: '复制链接', copied: '链接已复制', failed: '请从浏览器地址栏复制链接', invalid: '内容链接无效，仍可下载 YIYU。', opened: '如果尚未安装应用，请通过下方 Google Play 下载。' },
+    en: { title: 'Continue reading in YIYU', body: 'Open the content a friend shared, or get YIYU on Google Play.', open: 'Open in YIYU', download: 'Get the Android app', help: 'If Facebook or Instagram cannot open the app, choose Open in browser from its menu, or copy this link into Chrome or Safari.', copy: 'Copy link', copied: 'Link copied', failed: 'Copy the link from your browser address bar', invalid: 'This content link is invalid. You can still download YIYU.', opened: 'If the app is not installed, get it on Google Play below.' }
+  };
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  const id = params.get('id');
+  const supported = ['quote', 'post', 'radio', 'short-read'];
+  let deepLink = '';
+  const query = new URLSearchParams();
+  if (supported.includes(type) && id && id.length <= 256 && !/[\x00-\x1f]/.test(id)) {
+    query.set('type', type);
+    query.set('id', id);
+    deepLink = 'yiyu:///shared-content?' + query;
+  } else if (type === 'profile') {
+    query.set('type', 'profile');
+    const profile = new URLSearchParams();
+    for (const key of ['name', 'bio', 'liked', 'saved', 'learned', 'streak']) {
+      const value = (params.get(key) || '').slice(0, key === 'bio' ? 160 : 50);
+      profile.set(key, value);
+      query.set(key, value);
+    }
+    deepLink = 'yiyu:///shared-profile?' + profile;
+  }
+  const link = 'https://yinghuaacademy.github.io/yiyu-legal/share.html' + (deepLink ? '?' + query : '');
+  const el = id => document.getElementById(id);
+  const browserLanguage = navigator.language || 'th';
+  let language = browserLanguage.startsWith('zh') ? 'zh' : browserLanguage.startsWith('en') ? 'en' : 'th';
+  function render() {
+    document.documentElement.lang = language;
+    document.title = copy[language].title;
+    for (const key of ['title', 'body', 'open', 'download', 'help', 'copy']) el(key).textContent = copy[language][key];
+    el('status').textContent = deepLink ? '' : copy[language].invalid;
+    el('open').hidden = !deepLink;
+    if (deepLink) el('open').href = deepLink;
+  }
+  el('language').value = language;
+  el('language').addEventListener('change', event => { language = event.target.value; render(); });
+  el('open').addEventListener('click', () => { el('status').textContent = copy[language].opened; });
+  el('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(link); el('status').textContent = copy[language].copied; }
+    catch { el('status').textContent = copy[language].failed; }
+  });
+  render();
+</script>
+</body>
+</html>
